@@ -7,7 +7,6 @@ import ReactCountryFlag from "react-country-flag";
 import { FiUsers, FiClock, FiChevronUp, FiThermometer } from 'react-icons/fi';
 import dynamic from 'next/dynamic';
 
-
 const CityMap = dynamic(() => import('@/components/CityMap'), { ssr: false });
 
 interface CityDetails {
@@ -24,8 +23,6 @@ interface CityDetails {
   latitude: number;
   longitude: number;
 }
-
-
 
 export default function CityPage() {
   const params = useParams();
@@ -84,7 +81,12 @@ export default function CityPage() {
     }
   };
 
-  const handleCitySelect = (selectedCity: any) => {
+  interface CityOption {
+  id: number;
+  name: string;
+}
+
+  const handleCitySelect = (selectedCity: CityOption) => {
     router.push(`/city/${selectedCity.id}`);
   };
 
